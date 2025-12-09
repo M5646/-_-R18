@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一个网页</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        
+        h1 {
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        h1:hover {
+            color: #007bff;
+        }
+        
+        .greeting-message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="mainTitle">你好，世界！</h1>
+    <p>这是我的第一个网页，我感到非常兴奋！</p>
+    <div id="greetingMessage" class="greeting-message">
+        <p>你好！欢迎来到我的网站！希望你今天过得愉快！</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 获取标题元素和消息元素
+        const titleElement = document.getElementById('mainTitle');
+        const greetingElement = document.getElementById('greetingMessage');
+        
+        // 添加点击事件监听器
+        titleElement.addEventListener('click', function() {
+            // 显示问候消息
+            greetingElement.style.display = 'block';
+            
+            // 弹出问候对话框
+            const userName = prompt("请输入您的姓名：");
+            
+            if (userName) {
+                alert(`你好，${userName}！很高兴见到你！`);
+                greetingElement.innerHTML = `<p>你好，${userName}！欢迎来到我的网站！希望你今天过得愉快！</p>`;
+            } else {
+                alert("你好！很高兴见到你！");
+                greetingElement.innerHTML = "<p>你好！欢迎来到我的网站！希望你今天过得愉快！</p>";
+            }
+            
+            // 3秒后自动隐藏消息
+            setTimeout(() => {
+                greetingElement.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
